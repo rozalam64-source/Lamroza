@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer utilities {
+  /* Hide scrollbars for slick aesthetics where appropriate */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Custom print-specific styles to guarantee a pristine A4 print/PDF layout */
+@media print {
+  body {
+    background-color: white !important;
+    color: black !important;
+    font-size: 11pt !important;
+    line-height: 1.4 !important;
+  }
+  
+  /* Hide web-only elements like editor panels, action buttons, headers, and navigation rails */
+  .no-print {
+    display: none !important;
+  }
+
+  /* Force background colors and colors to print accurately */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Layout optimizations for paper */
+  .print-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    background: white !important;
+  }
+
+  .print-page {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+
+  /* Prevent page breaks inside critical sections */
+  section, .print-avoid-break {
+    page-break-inside: avoid !important;
+  }
+
+  /* Link text adjustments for offline reading */
+  a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 8.5pt !important;
+    color: #666 !important;
+  }
+
+  /* Hide custom edit markers or UI decorations during export */
+  .edit-indicator {
+    display: none !important;
+  }
+}

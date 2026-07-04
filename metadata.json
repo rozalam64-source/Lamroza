@@ -1,0 +1,6 @@
+{
+  "name": "Lam Roza CV",
+  "description": "Interactive professional CV and portfolio website for Lam Roza, a Digital Economy student, featuring custom text-editing capabilities and high-fidelity PDF print export.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
